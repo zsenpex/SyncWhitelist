@@ -1,0 +1,6 @@
+{
+  "name": "SyncWhitelist - Velocity Gateway Discord Whitelist by ZSENPEX",
+  "description": "Pure Velocity Gateway Whitelist & Discord Bot by ZSENPEX. Disconnects unwhitelisted players at the proxy with customizable Discord invite kick screens. Requires 0 plugins on Paper backend servers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

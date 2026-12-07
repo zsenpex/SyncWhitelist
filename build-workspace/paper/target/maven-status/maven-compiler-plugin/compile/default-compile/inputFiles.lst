@@ -1,0 +1,5 @@
+/app/applet/build-workspace/paper/src/main/java/com/zscraft/paper/SyncWhitelistPaper.java
+/app/applet/build-workspace/paper/src/main/java/com/zscraft/paper/command/SyncWhitelistCommand.java
+/app/applet/build-workspace/paper/src/main/java/com/zscraft/paper/discord/DiscordBotManager.java
+/app/applet/build-workspace/paper/src/main/java/com/zscraft/paper/listener/GatewayPreLoginListener.java
+/app/applet/build-workspace/paper/src/main/java/com/zscraft/paper/storage/WhitelistStorage.java

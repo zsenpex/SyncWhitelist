@@ -1,0 +1,7 @@
+com/zscraft/velocity/storage/WhitelistStorage$Entry.class
+com/zscraft/velocity/storage/WhitelistStorage$1.class
+com/zscraft/velocity/discord/DiscordBotManager.class
+com/zscraft/velocity/ZSCraftVelocity.class
+com/zscraft/velocity/command/ZSCraftCommand.class
+com/zscraft/velocity/storage/WhitelistStorage.class
+com/zscraft/velocity/listener/GatewayLoginListener.class

@@ -1,0 +1,16 @@
+name: SyncWhitelist
+version: '1.0.0'
+main: com.zscraft.paper.SyncWhitelistPaper
+api-version: '26.2'
+author: ZSENPEX
+description: Standalone Paper 26.2 Gateway Whitelist & Discord Bouncer by ZSENPEX
+commands:
+  syncwhitelist:
+    description: Manage SyncWhitelist whitelist and reload configuration
+    usage: /syncwhitelist <reload|whitelist>
+    aliases: [zscraft, swl]
+    permission: zscraft.admin
+permissions:
+  zscraft.admin:
+    description: Allows managing SyncWhitelist and reloading config
+    default: op

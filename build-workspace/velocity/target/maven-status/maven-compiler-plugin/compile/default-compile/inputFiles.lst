@@ -1,0 +1,5 @@
+/app/applet/build-workspace/velocity/src/main/java/com/zscraft/velocity/ZSCraftVelocity.java
+/app/applet/build-workspace/velocity/src/main/java/com/zscraft/velocity/command/ZSCraftCommand.java
+/app/applet/build-workspace/velocity/src/main/java/com/zscraft/velocity/discord/DiscordBotManager.java
+/app/applet/build-workspace/velocity/src/main/java/com/zscraft/velocity/listener/GatewayLoginListener.java
+/app/applet/build-workspace/velocity/src/main/java/com/zscraft/velocity/storage/WhitelistStorage.java

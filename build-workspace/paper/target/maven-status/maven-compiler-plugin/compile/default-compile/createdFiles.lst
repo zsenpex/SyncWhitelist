@@ -1,0 +1,7 @@
+com/zscraft/paper/storage/WhitelistStorage$Entry.class
+com/zscraft/paper/listener/GatewayPreLoginListener.class
+com/zscraft/paper/command/SyncWhitelistCommand.class
+com/zscraft/paper/discord/DiscordBotManager.class
+com/zscraft/paper/storage/WhitelistStorage.class
+com/zscraft/paper/storage/WhitelistStorage$1.class
+com/zscraft/paper/SyncWhitelistPaper.class
