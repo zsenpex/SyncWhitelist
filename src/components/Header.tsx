@@ -25,55 +25,41 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className="border-b border-white/10 bg-[#121316]/90 backdrop-blur-md sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-18">
+        <div className="flex items-center justify-between gap-6 py-3">
           {/* Brand Logo & Title */}
-          <div className="flex items-center space-x-3.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-600 to-[#5865F2] flex items-center justify-center text-white shadow-lg shadow-emerald-950/40 p-2 font-black text-sm">
+          <div className="flex items-center space-x-3 shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center text-white font-black text-xs">
               ZS
             </div>
             <div>
-              <div className="flex items-center space-x-2">
-                <h1 className="text-base font-black text-white tracking-tight">SyncWhitelist</h1>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                  By ZSENPEX
-                </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/25 hidden sm:inline">
-                  Paper 26.2 + Velocity
-                </span>
+              <div className="flex items-center space-x-2 text-sm">
+                <h1 className="font-bold text-white tracking-tight whitespace-nowrap">SyncWhitelist</h1>
+                <span className="text-neutral-500">·</span>
+                <span className="text-xs text-blue-300 font-medium whitespace-nowrap">Paper 26.2 Plugin</span>
+                <span className="text-neutral-500 hidden sm:inline">·</span>
+                <span className="text-xs text-neutral-400 hidden sm:inline whitespace-nowrap">By ZSENPEX</span>
               </div>
               <p className="text-xs text-neutral-400">
-                Discord Whitelist Bouncer • Auto-Panel on Restart • Paper 26.2 &amp; Velocity
+                Paper 26.2 Discord Whitelist Bouncer · Auto-Panel on Restart
               </p>
             </div>
           </div>
 
-          {/* Quick Action JAR Download Buttons & Whitelist Count */}
-          <div className="flex items-center space-x-2.5">
+          {/* Primary Action & Count */}
+          <div className="flex items-center space-x-4 shrink-0">
+            <span className="hidden md:inline text-xs text-neutral-400 tabular-nums whitespace-nowrap">
+              Whitelisted: <strong className="text-emerald-400">{whitelistedCount}</strong>
+            </span>
+
             <a
               href="/downloads/SyncWhitelist-Paper-26.2.jar"
               download="SyncWhitelist-Paper-26.2.jar"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-black font-extrabold text-xs flex items-center space-x-1.5 shadow-md active:scale-95 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-blue-500 hover:bg-blue-400 text-black font-bold text-xs flex items-center space-x-1.5 transition-colors whitespace-nowrap shrink-0"
               title="Download compiled Paper 26.2 plugin JAR"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Paper 26.2 .JAR</span>
+              <span>Download Paper 26.2 .JAR</span>
             </a>
-
-            <a
-              href="/downloads/SyncWhitelist.jar"
-              download="SyncWhitelist.jar"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-xs flex items-center space-x-1.5 shadow-md active:scale-95 transition-all cursor-pointer"
-              title="Download compiled Velocity Gateway plugin JAR"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Velocity .JAR</span>
-            </a>
-
-            <div className="hidden lg:flex items-center space-x-2 bg-black/40 px-3 py-1.5 rounded-xl border border-white/5 text-xs">
-              <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
-              <span className="text-neutral-400">Whitelisted:</span>
-              <span className="text-emerald-400 font-bold">{whitelistedCount}</span>
-            </div>
           </div>
         </div>
 
@@ -81,45 +67,45 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center space-x-1 overflow-x-auto pb-2 scrollbar-none">
           <button
             onClick={() => onSelectTab('kick-sim')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'kick-sim'
-                ? 'bg-emerald-600 text-white shadow-md'
+                ? 'bg-emerald-600 text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Gamepad2 className="w-4 h-4" />
-            <span>Minecraft Kick Screen Simulator</span>
+            <span>Kick Screen Simulator</span>
           </button>
 
           <button
             onClick={() => onSelectTab('discord-sim')}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'discord-sim'
-                ? 'bg-[#5865F2] text-white shadow-md'
+                ? 'bg-[#5865F2] text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Bot className="w-4 h-4" />
-            <span>Discord Whitelist Panel</span>
+            <span>Discord Panel</span>
           </button>
 
           <button
             onClick={() => onSelectTab('network')}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'network'
-                ? 'bg-blue-600 text-white shadow-md'
+                ? 'bg-blue-600 text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Network className="w-4 h-4" />
-            <span>Network &amp; Node Ping</span>
+            <span>Server &amp; Node Ping</span>
           </button>
 
           <button
             onClick={() => onSelectTab('config')}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'config'
-                ? 'bg-amber-600 text-white shadow-md'
+                ? 'bg-amber-600 text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >
@@ -129,21 +115,21 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => onSelectTab('code')}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'code'
-                ? 'bg-teal-600 text-white shadow-md'
+                ? 'bg-teal-600 text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >
             <Code2 className="w-4 h-4" />
-            <span>Plugin &amp; Code (Paper 26.2 + Velocity)</span>
+            <span>Plugin &amp; Code</span>
           </button>
 
           <button
             onClick={() => onSelectTab('guide')}
-            className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-2 transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeTab === 'guide'
-                ? 'bg-purple-600 text-white shadow-md'
+                ? 'bg-purple-600 text-white'
                 : 'text-neutral-300 hover:text-white hover:bg-white/5'
             }`}
           >

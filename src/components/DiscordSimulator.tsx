@@ -181,7 +181,7 @@ export const DiscordSimulator: React.FC<DiscordSimulatorProps> = ({
                       </span>
                     </div>
                     <span className="text-[#949ba4] text-[11px]">
-                      Sends automatically to channel ID: <code className="text-emerald-300 font-mono">{config.panelChannelId || '109283746591029385'}</code> on every Velocity restart.
+                      Sends automatically to channel ID: <code className="text-emerald-300 font-mono">{config.panelChannelId || '109283746591029385'}</code> on every Paper 26.2 restart.
                     </span>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export const DiscordSimulator: React.FC<DiscordSimulatorProps> = ({
                   className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-all shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
-                  <span>Simulate Proxy Restart</span>
+                  <span>Simulate Paper Restart</span>
                 </button>
               </div>
 
@@ -199,7 +199,7 @@ export const DiscordSimulator: React.FC<DiscordSimulatorProps> = ({
                 <div className="bg-emerald-950/80 border border-emerald-500/50 text-emerald-200 text-xs p-3 rounded-xl flex items-center space-x-2 animate-in fade-in slide-in-from-top-1">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>
-                    <strong>Velocity Proxy Restarted!</strong> The whitelist verification button panel was refreshed and automatically posted to channel #{config.panelChannelId || '109283746591029385'}.
+                    <strong>Paper 26.2 Server Restarted!</strong> The whitelist verification button panel was refreshed and automatically posted to channel #{config.panelChannelId || '109283746591029385'}.
                   </span>
                 </div>
               )}
@@ -339,7 +339,7 @@ export const DiscordSimulator: React.FC<DiscordSimulatorProps> = ({
                         />
                         {ephemeralFeedback.type === 'success' && (
                           <div className="text-[11px] text-emerald-300/80 pt-1">
-                            Dispatched to Velocity Master & synced to <strong>{connectedServersCount}</strong> Paper servers!
+                            Saved to <code>plugins/SyncWhitelist/whitelist.json</code> on Paper 26.2 ({connectedServersCount} active node(s))!
                           </div>
                         )}
                       </div>
@@ -417,7 +417,7 @@ export const DiscordSimulator: React.FC<DiscordSimulatorProps> = ({
                           <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-[#949ba4]">
                             <span className="text-emerald-400 flex items-center space-x-1">
                               <Check className="w-3 h-3" />
-                              <span>Stored in Velocity whitelist.json (Gateway Bouncer)</span>
+                              <span>Stored in Paper plugins/SyncWhitelist/whitelist.json</span>
                             </span>
                             <span>ID: {entry.id}</span>
                           </div>

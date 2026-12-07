@@ -44,26 +44,22 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
   return (
     <div className="space-y-6">
       {/* Banner */}
-      <div className="bg-gradient-to-r from-emerald-950/40 via-[#18191c] to-blue-950/30 border border-emerald-500/20 rounded-2xl p-6 shadow-xl space-y-3">
+      <div className="bg-[#18191c] border border-blue-500/30 rounded-2xl p-6 space-y-3">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center space-x-2">
-              <span className="p-1.5 rounded-lg bg-emerald-500/20 text-emerald-400">
-                <Settings2 className="w-5 h-5" />
-              </span>
-              <h3 className="text-lg font-bold text-white">Shared Configuration Generator (Paper 26.2 &amp; Velocity)</h3>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                100% Same config.yml
-              </span>
-            </div>
+            <div className="text-xs text-neutral-400">Paper 26.2 · plugins/SyncWhitelist/config.yml</div>
+            <h3 className="text-lg font-bold text-white flex items-center space-x-2">
+              <Settings2 className="w-5 h-5 text-blue-400" />
+              <span>Paper 26.2 Configuration Generator</span>
+            </h3>
             <p className="text-xs text-neutral-300 max-w-2xl leading-relaxed">
-              Both the <strong>Paper 26.2</strong> and <strong>Velocity</strong> plugins use the exact same <code>config.yml</code> format. Configure your Discord Bot Token, Channel IDs, Auto-Panel settings, and 7-line Kick Screen below.
+              Configure your Discord Bot Token, Channel IDs, Auto-Panel settings, and 7-line Kick Screen below, then drop the generated <code>config.yml</code> into <code>plugins/SyncWhitelist/</code>.
             </p>
           </div>
 
           <button
             onClick={() => downloadFile('config.yml', configYaml)}
-            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-xs flex items-center space-x-2 shadow-lg transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-black font-bold text-xs flex items-center space-x-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Download config.yml</span>
@@ -75,7 +71,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
         {/* Left Side: Form Fields */}
         <div className="lg:col-span-6 space-y-5">
           {/* Section 1: Discord Credentials */}
-          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/5 space-y-4 shadow-md">
+          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/10 space-y-4">
             <h4 className="text-sm font-bold text-white flex items-center space-x-2">
               <Bot className="w-4 h-4 text-[#5865F2]" />
               <span>Discord Bot Connection</span>
@@ -89,7 +85,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   value={config.botToken}
                   onChange={(e) => onChangeConfig({ ...config, botToken: e.target.value })}
                   placeholder="Paste bot token from Discord Developer Portal"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3.5 py-2.5 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -101,25 +97,23 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                     value={config.guildId}
                     onChange={(e) => onChangeConfig({ ...config, guildId: e.target.value })}
                     placeholder="109283746591029384"
-                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                   />
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="text-neutral-300 font-medium">Whitelist Panel Channel ID</label>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-                      Auto-sends on restart
-                    </span>
+                    <label className="text-neutral-300 font-medium">Panel Channel ID</label>
+                    <span className="text-[11px] text-emerald-400 font-medium">Auto-sends on restart</span>
                   </div>
                   <input
                     type="text"
                     value={config.panelChannelId}
                     onChange={(e) => onChangeConfig({ ...config, panelChannelId: e.target.value })}
                     placeholder="109283746591029385"
-                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                   />
                   <p className="text-[11px] text-neutral-400">
-                    Automatically posts the interactive verification button to this channel on every Paper 26.2 or Velocity restart.
+                    Posts the verification button automatically on every Paper 26.2 restart.
                   </p>
                 </div>
               </div>
@@ -132,7 +126,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                     value={config.adminLogChannelId}
                     onChange={(e) => onChangeConfig({ ...config, adminLogChannelId: e.target.value })}
                     placeholder="109283746591029386"
-                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                   />
                 </div>
                 <div className="space-y-1">
@@ -142,32 +136,32 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                     value={config.roleToGiveOnWhitelist || ''}
                     onChange={(e) => onChangeConfig({ ...config, roleToGiveOnWhitelist: e.target.value })}
                     placeholder="Optional (e.g. 109283746591029387)"
-                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Section 2: Gateway & Kick Screen Settings */}
-          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/5 space-y-4 shadow-md">
+          {/* Section 2: Pre-Login Bouncer & Kick Screen Settings */}
+          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/10 space-y-4">
             <h4 className="text-sm font-bold text-white flex items-center space-x-2">
               <Shield className="w-4 h-4 text-emerald-400" />
-              <span>Gateway Bouncer &amp; Kick Screen Customization</span>
+              <span>Paper Pre-Login Bouncer &amp; Kick Screen</span>
             </h4>
 
             <div className="space-y-3 text-xs">
               <div className="space-y-1">
                 <label className="text-neutral-300 font-medium flex items-center justify-between">
-                  <span>Public Discord Invite URL (Displayed in Kick Message)</span>
-                  <span className="text-[10px] text-emerald-400">Must be valid link</span>
+                  <span>Public Discord Invite URL</span>
+                  <span className="text-[11px] text-emerald-400">Shown on kick screen</span>
                 </label>
                 <input
                   type="text"
                   value={config.discordInvite}
                   onChange={(e) => onChangeConfig({ ...config, discordInvite: e.target.value })}
                   placeholder="https://discord.gg/yourserver"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3.5 py-2 text-white placeholder-neutral-500 focus:outline-none focus:border-emerald-500 font-mono text-cyan-300"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3.5 py-2 text-cyan-300 placeholder-neutral-500 focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -178,7 +172,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   value={config.kickMessageTitle}
                   onChange={(e) => onChangeConfig({ ...config, kickMessageTitle: e.target.value })}
                   placeholder="&c&l[ ZS CRAFT NETWORK ]"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -189,7 +183,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   value={config.kickMessageSubtitle}
                   onChange={(e) => onChangeConfig({ ...config, kickMessageSubtitle: e.target.value })}
                   placeholder="&fYou are not whitelisted on this server!"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -200,7 +194,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   value={config.kickMessageInstructions}
                   onChange={(e) => onChangeConfig({ ...config, kickMessageInstructions: e.target.value })}
                   placeholder="&eJoin our Discord server to whitelist yourself:"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -211,7 +205,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   value={config.kickMessageFooter}
                   onChange={(e) => onChangeConfig({ ...config, kickMessageFooter: e.target.value })}
                   placeholder="&aGo to &f#whitelist &aand click &f[Request Whitelist]&a!"
-                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full bg-[#101114] border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-blue-500 font-mono"
                 />
               </div>
 
@@ -227,14 +221,14 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-neutral-300 font-medium">Gateway Bouncer Active</label>
+                  <label className="text-neutral-300 font-medium">Pre-Login Bouncer</label>
                   <div className="flex items-center h-9 px-3 bg-[#101114] rounded-xl border border-white/10">
                     <input
                       type="checkbox"
                       id="gatewayToggle"
                       checked={config.enableProxyGateway}
                       onChange={(e) => onChangeConfig({ ...config, enableProxyGateway: e.target.checked })}
-                      className="w-4 h-4 text-emerald-500 rounded focus:ring-0 cursor-pointer"
+                      className="w-4 h-4 text-blue-500 rounded focus:ring-0 cursor-pointer"
                     />
                     <label htmlFor="gatewayToggle" className="ml-2 text-xs text-white font-medium cursor-pointer">
                       Enabled
@@ -249,17 +243,17 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
         {/* Right Side: Live YAML & Live Kick Screen Preview */}
         <div className="lg:col-span-6 space-y-5">
           {/* Live Kick Screen Preview */}
-          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/5 space-y-3 shadow-md">
+          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/10 space-y-3">
             <div className="flex items-center justify-between">
               <h4 className="text-sm font-bold text-white flex items-center space-x-2">
                 <Palette className="w-4 h-4 text-amber-400" />
                 <span>Live Minecraft Kick Screen Preview</span>
               </h4>
-              <span className="text-[10px] text-neutral-400 font-mono">Rendered In-Game</span>
+              <span className="text-[11px] text-neutral-400 font-mono">Paper 26.2</span>
             </div>
 
             <div
-              className="rounded-xl p-5 border-2 border-[#2b2b2b] text-center font-mono text-xs space-y-2 select-none shadow-inner"
+              className="rounded-xl p-5 border border-[#2b2b2b] text-center font-mono text-xs space-y-2 select-none"
               style={{
                 backgroundColor: '#161616',
                 backgroundImage: 'radial-gradient(#252525 15%, transparent 16%)',
@@ -291,20 +285,20 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
           </div>
 
           {/* Generated config.yml Code Box */}
-          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/5 space-y-3 shadow-md">
+          <div className="bg-[#18191c] p-5 rounded-2xl border border-white/10 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <FileCode className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-bold text-white">plugins/SyncWhitelist/config.yml</span>
+                <FileCode className="w-4 h-4 text-blue-400" />
+                <span className="text-xs font-bold text-white font-mono">plugins/SyncWhitelist/config.yml</span>
               </div>
               <button
                 onClick={() => handleCopy(configYaml, 'configYaml')}
-                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center space-x-1 transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-semibold text-white flex items-center space-x-1 transition-colors cursor-pointer"
               >
                 {copiedKey === 'configYaml' ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Copied!</span>
+                    <span>Copied</span>
                   </>
                 ) : (
                   <>
@@ -315,7 +309,7 @@ export const ConfigGenerator: React.FC<ConfigGeneratorProps> = ({ config, onChan
               </button>
             </div>
 
-            <pre className="p-4 rounded-xl bg-[#101114] border border-white/5 text-neutral-300 font-mono text-[11px] overflow-x-auto max-h-[320px] scrollbar-thin">
+            <pre className="p-4 rounded-xl bg-[#101114] border border-white/10 text-neutral-300 font-mono text-[11px] overflow-x-auto max-h-[320px] scrollbar-thin">
               <code>{configYaml}</code>
             </pre>
           </div>

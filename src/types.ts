@@ -44,5 +44,5 @@ export interface CodeFile {
   language: string;
   content: string;
   description: string;
-  project: 'velocity' | 'paper';
+  project: 'paper';
 }

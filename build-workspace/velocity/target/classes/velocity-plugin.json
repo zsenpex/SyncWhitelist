@@ -1,8 +1,0 @@
-{
-  "id": "zscraft",
-  "name": "SyncWhitelist",
-  "version": "1.0.0",
-  "description": "Pure Velocity Gateway Whitelist & Discord Bouncer by ZSENPEX",
-  "authors": ["ZSENPEX"],
-  "main": "com.zscraft.velocity.ZSCraftVelocity"
-}

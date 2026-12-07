@@ -9,6 +9,5 @@
     <packaging>pom</packaging>
     <modules>
         <module>paper</module>
-        <module>velocity</module>
     </modules>
 </project>

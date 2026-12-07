@@ -16,20 +16,20 @@ export default function App() {
     guildId: '109283746591029384',
     panelChannelId: '109283746591029385',
     adminLogChannelId: '109283746591029386',
-    discordInvite: 'https://discord.gg/syncwhitelist',
-    kickMessageTitle: '&c&l[ SyncWhitelist Gateway ]',
+    discordInvite: 'https://discord.gg/zscraft',
+    kickMessageTitle: '&c&l[ ZS CRAFT NETWORK ]',
     kickMessageSubtitle: '&fYou are not whitelisted on this server!',
     kickMessageInstructions: '&eJoin our Discord server to whitelist yourself:',
     kickMessageFooter: '&aGo to &f#whitelist &aand click &f[Request Whitelist]&a!',
     bedrockPrefix: '.',
     enableProxyGateway: true,
     floodgateMode: true,
-    panelTitle: 'SyncWhitelist - Whitelist Verification',
-    panelDescription: 'Welcome to SyncWhitelist! Click the button below to link and whitelist your Minecraft account.',
+    panelTitle: 'ZS CRAFT - Whitelist Verification',
+    panelDescription: 'Welcome to ZS CRAFT! Click the button below to link and whitelist your Minecraft account.',
     roleToGiveOnWhitelist: '109283746591029387',
   });
 
-  // Paper backend servers behind the Velocity Gateway (0 plugins needed on them!)
+  // Paper 26.2 server nodes monitored for real-time connectivity ping
   const [servers, setServers] = useState<BackendServer[]>([
     {
       id: 'lobby',
@@ -38,7 +38,7 @@ export default function App() {
       port: 25565,
       online: true,
       latencyMs: 12,
-      description: 'Default spawn & network gateway hub for incoming players.',
+      description: 'Default spawn & hub running SyncWhitelist-Paper-26.2.jar.',
     },
     {
       id: 'survival',
@@ -78,7 +78,7 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
 
-  // Whitelist entries stored in Velocity's whitelist.json
+  // Whitelist entries stored in Paper's plugins/SyncWhitelist/whitelist.json
   const [entries, setEntries] = useState<WhitelistEntry[]>([
     {
       id: 'init-1',
@@ -98,27 +98,25 @@ export default function App() {
     },
   ]);
 
-  // Console Telemetry Logs
   const [logs, setLogs] = useState<string[]>([
-    '[SyncWhitelist] Velocity 4.3.0 initialized. Plugin Maker: ZSENPEX.',
-    '[SyncWhitelist] Gateway Bouncer active. Unwhitelisted players will be disconnected at proxy.',
-    '[SyncWhitelist] Loaded 2 whitelisted players from plugins/syncwhitelist/whitelist.json.',
+    '[SyncWhitelist] Paper 26.2 initialized. Plugin Maker: ZSENPEX.',
+    '[SyncWhitelist] AsyncPlayerPreLoginEvent bouncer active. Unwhitelisted players will be disconnected.',
+    '[SyncWhitelist] Loaded 2 whitelisted players from plugins/SyncWhitelist/whitelist.json.',
     '[SyncWhitelist Bot] JDA 5.2.1 initialized. Slash commands registered in guild ' + config.guildId,
-    '[SyncWhitelist Bot] Auto-dispatch: Whitelist verification panel automatically sent to #' + (config.panelChannelId || '109283746591029385') + ' on proxy startup/restart!',
-    '[SyncWhitelist Gateway] Proxy listening for Minecraft connections on 0.0.0.0:25565.',
+    '[SyncWhitelist Bot] Auto-dispatch: Whitelist verification panel automatically sent to #' + (config.panelChannelId || '109283746591029385') + ' on Paper startup!',
+    '[Paper 26.2] Listening for Minecraft connections on 0.0.0.0:25565.',
   ]);
 
   const addLog = (msg: string) => {
     setLogs((prev) => [...prev.slice(-100), msg]);
   };
 
-  // When player completes Whitelist in Discord
   const handleAddWhitelist = (newEntry: WhitelistEntry) => {
     setEntries((prev) => [...prev, newEntry]);
 
-    addLog(`[DiscordBot] Registered whitelist for '${newEntry.username}' (${newEntry.platform}) by ${newEntry.discordTag}`);
-    addLog(`[Velocity-Storage] Saved '${newEntry.username}' to plugins/syncwhitelist/whitelist.json.`);
-    addLog(`[Velocity-Gateway] Player '${newEntry.username}' can now connect through proxy to backend Paper servers!`);
+    addLog(`[SyncWhitelist Bot] Registered whitelist for '${newEntry.username}' (${newEntry.platform}) by ${newEntry.discordTag}`);
+    addLog(`[SyncWhitelist] Saved '${newEntry.username}' to plugins/SyncWhitelist/whitelist.json.`);
+    addLog(`[Paper-PreLogin] Player '${newEntry.username}' is now allowed to join Paper 26.2!`);
   };
 
   const handleToggleServer = (id: string) => {
@@ -137,22 +135,20 @@ export default function App() {
   const handleSimulatePlayerJoin = (username: string) => {
     const isWhitelisted = entries.some((e) => e.username.toLowerCase() === username.toLowerCase());
     if (isWhitelisted) {
-      addLog(`[Velocity-Gateway] ALLOWED: Player '${username}' verified in whitelist.json -> Forwarded to Lobby.`);
+      addLog(`[Paper-PreLogin] ALLOWED: Player '${username}' verified in whitelist.json -> Joined Paper 26.2.`);
     } else {
-      addLog(`[Velocity-Gateway] BLOCKED: Player '${username}' is not whitelisted. Showing Discord invite kick screen.`);
+      addLog(`[Paper-PreLogin] BLOCKED: Player '${username}' is not whitelisted. Showing Discord invite kick screen.`);
     }
   };
 
   return (
     <div className="min-h-screen bg-[#0d0e11] text-white flex flex-col font-sans selection:bg-[#5865F2] selection:text-white">
-      {/* Top Header */}
       <Header
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         whitelistedCount={entries.length}
       />
 
-      {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeTab === 'kick-sim' && (
           <MinecraftKickSimulator
@@ -165,28 +161,23 @@ export default function App() {
 
         {activeTab === 'discord-sim' && (
           <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#18191c] p-4 rounded-2xl border border-white/5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#18191c] p-4 rounded-2xl border border-white/10">
               <div className="space-y-0.5">
-                <h2 className="text-base font-bold text-white flex items-center space-x-2">
-                  <span>Interactive Discord Whitelist Panel Simulator</span>
-                  <span className="text-xs font-normal text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-800">
-                    Live JDA 5.2.1 Preview
-                  </span>
+                <h2 className="text-base font-bold text-white">
+                  Interactive Discord Whitelist Panel Simulator
                 </h2>
                 <p className="text-xs text-neutral-400">
-                  Click <strong>"📝 Whitelist Account"</strong> to test how players enter their username, pick Java/Bedrock, and get whitelisted instantly!
+                  Click <strong>"📝 Whitelist Account"</strong> to test how players enter their username, pick Java/Bedrock, and get whitelisted on Paper 26.2.
                 </p>
               </div>
 
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={() => setActiveTab('kick-sim')}
-                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-all flex items-center space-x-1.5 cursor-pointer"
-                >
-                  <span>Test Minecraft Kick Screen</span>
-                  <span>&rarr;</span>
-                </button>
-              </div>
+              <button
+                onClick={() => setActiveTab('kick-sim')}
+                className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-colors flex items-center space-x-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Test Minecraft Kick Screen</span>
+                <span>&rarr;</span>
+              </button>
             </div>
 
             <DiscordSimulator
@@ -217,22 +208,19 @@ export default function App() {
         {activeTab === 'guide' && <SetupGuide config={config} />}
       </main>
 
-      {/* Persistent Footer */}
       <footer className="border-t border-white/10 bg-[#121316] py-6 px-4 text-xs text-neutral-400">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center space-x-2">
             <span className="font-bold text-white">SyncWhitelist</span>
-            <span>•</span>
-            <span>Discord Gateway &amp; Bouncer by ZSENPEX</span>
-            <span>•</span>
-            <span className="text-emerald-400">Paper 26.2 &amp; Velocity Editions</span>
+            <span>·</span>
+            <span>Paper 26.2 Discord Whitelist Plugin by ZSENPEX</span>
           </div>
-          <div className="flex items-center space-x-4 text-neutral-400">
+          <div className="flex items-center space-x-3 text-neutral-400">
             <span>Paper 26.2 (Java 25)</span>
-            <span>•</span>
-            <span>Velocity 4.3.0 / 3.4.0</span>
-            <span>•</span>
+            <span>·</span>
             <span>JDA 5.2.1</span>
+            <span>·</span>
+            <span>Java &amp; Bedrock</span>
           </div>
         </div>
       </footer>
