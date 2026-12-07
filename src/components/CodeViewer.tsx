@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AppConfig, CodeFile } from '../types';
 import { getPaperFiles } from '../data/sourceCode';
-import { generateProjectZip } from '../utils/zipGenerator';
+import { generateProjectZip, buildReadmeContent } from '../utils/zipGenerator';
 import {
   FileCode,
   Download,
@@ -52,7 +52,16 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ config }) => {
 # ===================================================================`
   };
 
-  const paperFiles = [paperJarFile, ...rawPaperFiles];
+  const readmeFile: CodeFile = {
+    path: 'README.md',
+    name: 'README.md [Step-by-Step Guide]',
+    language: 'markdown',
+    project: 'paper',
+    description: 'Step-by-step Paper 26.2 setup guide with embedded docs/images/*.jpg screenshots.',
+    content: buildReadmeContent(config),
+  };
+
+  const paperFiles = [paperJarFile, readmeFile, ...rawPaperFiles];
   const [selectedFilePath, setSelectedFilePath] = useState<string>(paperJarFile.path);
   const [copied, setCopied] = useState(false);
   const [isZipping, setIsZipping] = useState(false);

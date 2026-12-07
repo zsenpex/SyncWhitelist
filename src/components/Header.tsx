@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <BookOpen className="w-4 h-4" />
-            <span>Setup Guide</span>
+            <span>Picture Guide</span>
           </button>
         </div>
       </div>

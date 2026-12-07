@@ -9,7 +9,7 @@ import { CodeViewer } from './components/CodeViewer';
 import { SetupGuide } from './components/SetupGuide';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<AppTab>('kick-sim');
+  const [activeTab, setActiveTab] = useState<AppTab>('guide');
 
   const [config, setConfig] = useState<AppConfig>({
     botToken: '',
